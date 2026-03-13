@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Next.js (web)
+web/.next/
+web/out/
+web/build/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+config.php
+
+# Uploads (user content — do not commit)
+uploads/*
+!uploads/.gitkeep
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs and debug
+*.log
+npm-debug.log*
+
+# Vercel
+.vercel/
+
+# Build artifacts
+*.tsbuildinfo
+next-env.d.ts

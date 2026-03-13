@@ -1,0 +1,36 @@
+⚠️ ВАЖНО: ОСНОВНОЙ САЙТ И ПРОКСИ
+====================================
+
+ОСНОВНОЙ САЙТ (где размещен весь проект):
+------------------------------------------
+🌐 https://cxrnerlink.ct.ws
+
+- Здесь находятся все файлы проекта
+- Здесь работает основной функционал
+- Здесь обрабатываются webhook от Telegram
+
+ПРОКСИ ДЛЯ TELEGRAM (отдельный хостинг):
+-----------------------------------------
+🌐 http://cxrner.x10.network/telegram_proxy.php
+
+- Это отдельный сервер для обхода ограничений хостинга
+- Используется только для отправки запросов к Telegram API
+- НЕ является основным сайтом
+
+ЧТО ОБНОВЛЕНО:
+--------------
+✅ config.php - SITE_URL = 'https://cxrnerlink.ct.ws'
+✅ Все ссылки на panel.php обновлены
+
+ЧТО НЕ НУЖНО МЕНЯТЬ:
+--------------------
+❌ PROXY_URL в api/telegram_send.php - должен оставаться cxrner.x10.network
+❌ PROXY_URL в api/telegram_webhook.php - должен оставаться cxrner.x10.network
+
+WEBHOOK URL ДЛЯ TELEGRAM:
+--------------------------
+https://api.telegram.org/bot7932680631:AAG3DW6gwg0Ccvuiq45aPVCSSWsOallp_Pk/setWebhook?url=https://cxrnerlink.ct.ws/api/telegram_webhook.php
+
+ВАЖНО: Webhook должен указывать на ОСНОВНОЙ сайт (cxrnerlink.ct.ws),
+а не на прокси (cxrner.x10.network)!
+

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Музыкальный релиз</title>
+    <meta name="description" content="Слушай на всех музыкальных площадках">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #9333ea;
+            --primary-dark: #7e22ce;
+            --primary-light: #a855f7;
+            --accent: #c084fc;
+            --bg-dark: #0c0a14;
+            --bg-card: rgba(26, 22, 37, 0.9);
+            --text: #f8fafc;
+            --text-muted: #a1a1aa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(147, 51, 234, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(192, 132, 252, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 450px;
+            width: 100%;
+        }
+        
+        .release-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 35px 25px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cover-container {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .cover-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cover-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cover-placeholder i {
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .release-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .artist-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--text), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .release-title {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        
+        .platforms {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .platform-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 20px;
+            background: rgba(147, 51, 234, 0.1);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(147, 51, 234, 0.1);
+        }
+        
+        .platform-link:hover {
+            background: rgba(147, 51, 234, 0.2);
+            border-color: rgba(147, 51, 234, 0.3);
+            transform: translateX(8px);
+        }
+        
+        .platform-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .platform-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 8px;
+        }
+        
+        .platform-icon i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .platform-name {
+            font-weight: 500;
+            font-size: 1.1rem;
+            flex: 1;
+        }
+        
+        .platform-arrow {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .spotify-bg { background: linear-gradient(135deg, #1DB954, #1ed760); }
+        .apple-bg { background: linear-gradient(135deg, #fc3c44, #ff2d55); }
+        .yandex-bg { background: linear-gradient(135deg, #ffcc00, #ffdb4d); color: #000; }
+        .vk-bg { background: linear-gradient(135deg, #0077ff, #2196F3); }
+        .youtube-bg { background: linear-gradient(135deg, #FF0000, #ff4444); }
+        .deezer-bg { background: linear-gradient(135deg, #00c7f2, #40e0d0); }
+        .soundcloud-bg { background: linear-gradient(135deg, #ff5500, #ff7700); }
+        .tidal-bg { background: linear-gradient(135deg, #000000, #333333); }
+        .amazon-bg { background: linear-gradient(135deg, #00a8e1, #00c8ff); }
+        .zvuk-bg { background: linear-gradient(135deg, #7B68EE, #9370DB); }
+        
+        .error-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+        
+        .error-message i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 480px) {
+            .release-card {
+                padding: 25px 18px;
+            }
+            
+            .artist-name {
+                font-size: 1.6rem;
+            }
+            
+            .platform-link {
+                padding: 14px 16px;
+            }
+            
+            .platform-icon {
+                width: 42px;
+                height: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <div class="container">
+        <div id="releaseContainer">
+            <div class="error-message">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Загрузка...</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Создано с <a href="panel.html">CXRNER LINK</a></p>
+        </footer>
+    </div>
+
+    <script>
+        const platforms = {
+            spotify: { name: 'Spotify', icon: 'fab fa-spotify', class: 'spotify-bg', logo: 'https://storage.googleapis.com/pr-newsroom-wp/1/2018/11/Spotify_Logo_RGB_White.png' },
+            apple: { name: 'Apple Music', icon: 'fab fa-apple', class: 'apple-bg', logo: 'https://tools.applemediaservices.com/api/badges/listen-on-apple-music/badge/en-US?size=250x83&releaseDate=1609459200' },
+            yandex: { name: 'Яндекс Музыка', icon: 'fab fa-yandex', class: 'yandex-bg', logo: 'https://yastatic.net/s3/home/music/static/media/logo_music_white.3c1a0c5e.svg' },
+            vk: { name: 'VK Музыка', icon: 'fab fa-vk', class: 'vk-bg', logo: 'https://vk.com/images/icons/favicons/fav_logo_2x.ico' },
+            youtube: { name: 'YouTube Music', icon: 'fab fa-youtube', class: 'youtube-bg', logo: 'https://music.youtube.com/img/on_platform_logo_dark.svg' },
+            deezer: { name: 'Deezer', icon: 'fab fa-deezer', class: 'deezer-bg', logo: 'https://e-cdns-files.dzcdn.net/cache/images/common/logos/deezer/deezer-white-logo.svg' },
+            soundcloud: { name: 'SoundCloud', icon: 'fab fa-soundcloud', class: 'soundcloud-bg', logo: 'https://a-v2.sndcdn.com/assets/images/white-7e9482b.svg' },
+            tidal: { name: 'Tidal', icon: 'fas fa-water', class: 'tidal-bg', logo: 'https://tidal.com/brand/assets/img/logo-white.svg' },
+            amazon: { name: 'Amazon Music', icon: 'fab fa-amazon', class: 'amazon-bg', logo: 'https://images-na.ssl-images-amazon.com/images/G/01/digital/music/marketing/MP3storefronts/AmazonMusic_Logo_White_RGB_1200x300._CB485934428_.png' },
+            zvuk: { name: 'Звук', icon: 'fas fa-headphones', class: 'zvuk-bg', logo: 'https://zvuk.com/static/images/logo-white.svg' }
+        };
+        
+        function getReleaseId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+        
+        function loadRelease() {
+            const releaseId = getReleaseId();
+            if (!releaseId) {
+                showError('Релиз не найден');
+                return;
+            }
+            
+            try {
+                const releases = JSON.parse(localStorage.getItem('cxrner_releases') || '{}');
+                const release = releases[releaseId];
+                
+                if (!release) {
+                    showError('Релиз не найден или был удален');
+                    return;
+                }
+                
+                renderRelease(release);
+            } catch (e) {
+                console.error('Error loading release:', e);
+                showError('Ошибка загрузки релиза');
+            }
+        }
+        
+        function showError(message) {
+            const container = document.getElementById('releaseContainer');
+            container.innerHTML = `
+                <div class="error-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+        
+        function renderRelease(release) {
+            const container = document.getElementById('releaseContainer');
+            
+            // Cover HTML
+            let coverHTML = '';
+            if (release.coverImage) {
+                coverHTML = `<img src="${release.coverImage}" alt="${release.artist} - ${release.title}">`;
+            } else {
+                coverHTML = `<div class="cover-placeholder"><i class="fas fa-compact-disc"></i></div>`;
+            }
+            
+            // Platform links HTML
+            let platformLinksHTML = '';
+            Object.keys(release.platformLinks || {}).forEach(key => {
+                const url = release.platformLinks[key];
+                if (url && platforms[key]) {
+                    platformLinksHTML += `
+                        <a href="${url}" class="platform-link" target="_blank">
+                            <div class="platform-icon ${platforms[key].class}">
+                                <img src="${platforms[key].logo}" alt="${platforms[key].name}" class="platform-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <i class="${platforms[key].icon}" style="display:none;"></i>
+                            </div>
+                            <span class="platform-name">${platforms[key].name}</span>
+                            <i class="fas fa-chevron-right platform-arrow"></i>
+                        </a>
+                    `;
+                }
+            });
+            
+            // Update page title
+            document.title = `${release.artist} — ${release.title}`;
+            
+            // Render
+            container.innerHTML = `
+                <div class="release-card">
+                    <div class="cover-container">
+                        ${coverHTML}
+                    </div>
+                    
+                    <div class="release-info">
+                        <h1 class="artist-name">${release.artist}</h1>
+                        <p class="release-title">${release.title}</p>
+                    </div>
+                    
+                    <div class="platforms">
+                        ${platformLinksHTML}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Load release on page load
+        loadRelease();
+    </script>
+</body>
+</html>

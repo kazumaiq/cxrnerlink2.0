@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/telegram_proxy_vercel.js": {
+      "maxDuration": 30
+    }
+  }
+}
+

@@ -1,0 +1,30 @@
+✅ ОБНОВЛЕНИЕ URL САЙТА
+======================
+
+НОВЫЙ URL: https://cxrner.x10.network
+
+ЧТО БЫЛО ОБНОВЛЕНО:
+-------------------
+✅ config.php - SITE_URL обновлен
+✅ ИНСТРУКЦИЯ_НАСТРОЙКИ_WEBHOOK.txt - URL обновлен
+✅ ОБНОВЛЕНИЕ_ЗАКРЕПЛЕНИЯ.txt - URL обновлен
+✅ ИНСТРУКЦИЯ_X10HOSTING.txt - URL обновлен
+
+ВАЖНО: ОБНОВИТЕ WEBHOOK В TELEGRAM
+-----------------------------------
+После смены URL нужно обновить webhook в Telegram:
+
+1. Откройте браузер
+2. Перейдите по адресу:
+   https://api.telegram.org/bot7932680631:AAG3DW6gwg0Ccvuiq45aPVCSSWsOallp_Pk/setWebhook?url=https://cxrner.x10.network/api/telegram_webhook.php
+
+3. Должен прийти ответ:
+   {"ok":true,"result":true,"description":"Webhook was set"}
+
+4. Проверьте webhook:
+   https://api.telegram.org/bot7932680631:AAG3DW6gwg0Ccvuiq45aPVCSSWsOallp_Pk/getWebhookInfo
+
+5. Должен быть указан новый URL: https://cxrner.x10.network/api/telegram_webhook.php
+
+ВСЕ ГОТОВО! 🚀
+
